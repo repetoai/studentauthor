@@ -98,7 +98,7 @@ nav{display:flex;gap:4px}nav a{padding:10px 8px;font-size:15px;font-weight:500;t
 <h3>예상 견적 (부가세 포함)</h3>
 <p class="tot" id="tot" aria-live="polite">2,500,000원</p><small id="per"></small>
 <div id="lines"></div>
-<div class="acts"><a class="btn" href="#contact">이 견적으로 문의하기</a><button type="button" class="btn o" id="dl">엑셀 파일 다운로드</button><button type="button" class="btn o" id="xl">엑셀용으로 복사</button><button type="button" class="btn o copy">문자용으로 복사</button></div>
+<div class="acts"><a class="btn" href="#contact">이 견적으로 문의하기</a><button type="button" class="btn o" id="xl">엑셀용으로 복사</button><button type="button" class="btn o copy">문자용으로 복사</button></div>
 <p class="note" id="xn" role="status">엑셀용으로 복사하면 엑셀이나 한글 문서에 표 그대로 붙여 넣을 수 있습니다.</p>
 <p class="note">예상 금액입니다. 원고 분량을 확인한 뒤 정식 견적서를 보내 드립니다.</p>
 </div>
@@ -205,7 +205,6 @@ header{padding-block:8px}.hero{padding-block:32px}.hero .btn{width:100%}h1{font-
 </main>
 <footer><div class="in"><a href="https://repeto-ai.vercel.app/" target="_blank" rel="noopener">레페토AI</a> · <a href="https://sanbook.co.kr/" target="_blank" rel="noopener">도서출판 산책공방</a> · 2026년 과학기술정보통신부 장관 표창</div></footer>
 
-<script src="xlsx.js"></script>
 <script>
 {
 /* 단가를 바꾸려면 price(학생 1인 금액, 원)만 고치면 됩니다. */
@@ -265,7 +264,7 @@ $('items').onchange=e=>{const id=e.target.value;st.sel=st.sel.filter(x=>x!==id);
 $('cmp').onclick=e=>{const b=e.target.closest('button');if(b){st.sel=[...SETS[b.dataset.k][2]];draw()}};
 $('budget').oninput=e=>{st.budget=e.target.value;draw()};
 document.querySelectorAll('.copy').forEach(b=>{const o=b.textContent;b.onclick=async()=>{let ok=true;try{await navigator.clipboard.writeText(text())}catch(e){const t=document.createElement('textarea');t.value=text();t.style.cssText='position:fixed;opacity:0';document.body.append(t);t.select();try{ok=document.execCommand('copy')}catch(e){ok=false}t.remove()}
- b.textContent=ok?'복사했습니다':'복사하지 못했습니다. 다시 눌러 주세요';setTimeout(()=>b.textContent=o,2200)}});
+ b.textContent=ok?'복사했습니다.':'다시 눌러 주세요.';setTimeout(()=>b.textContent=o,2200)}});
 const vis={},io=new IntersectionObserver(es=>{es.forEach(e=>vis[e.target.id]=e.isIntersecting);$('bar').classList.toggle('on',!!vis.items&&!vis.tot||!!vis.n&&!vis.tot)});['items','n','tot'].forEach(i=>io.observe($(i)));
 /* 엑셀·한글에 표로 붙는 복사: HTML 표와 탭 구분 글자를 함께 넣는다 */
 const num=x=>x.toLocaleString('ko-KR');
@@ -284,12 +283,8 @@ $('xl').onclick=async()=>{
  const a=document.createElement('textarea');a.value=t;a.readOnly=true;a.style.cssText='position:fixed;top:0;opacity:0;font-size:16px';document.body.append(a);a.select();
  document.addEventListener('copy',on);try{ok=document.execCommand('copy')&&ok}catch(e){ok=false}document.removeEventListener('copy',on);a.remove();$('xl').focus({preventScroll:true});
  if(!ok)try{await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([h],{type:'text/html'}),'text/plain':new Blob([t],{type:'text/plain'})})]);ok=true}catch(e){try{await navigator.clipboard.writeText(t);ok=true}catch(e){}}
- $('xl').textContent=ok?'표를 복사했습니다':'복사하지 못했습니다';
- $('xn').textContent=ok?'엑셀이나 한글 문서를 열고 붙여 넣으세요.':'다시 눌러 주세요. 계속 안 되면 문자용으로 복사해 주세요.';
- setTimeout(()=>$('xl').textContent='엑셀용으로 복사',2500)};
-$('dl').onclick=()=>{
- const a=document.createElement('a');a.href=URL.createObjectURL(makeXlsx(rows(),st.n));a.download=`학생 책쓰기 견적 ${st.n}명.xlsx`;
- document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
+ $('xl').textContent=ok?'복사했습니다.':'다시 눌러 주세요.';
+ setTimeout(()=>$('xl').textContent='엑셀용으로 복사',2200)};
 const start=d=>{let v=d&&d.n?d:null;if(!v)try{v=JSON.parse(localStorage.getItem(KEY))}catch(e){}
  if(v&&v.n>0&&Array.isArray(v.sel))st={n:Math.min(500,Math.round(+v.n)||10),sel:ITEMS.map(i=>i.id).filter(i=>i==='ebook'||v.sel.includes(i)),budget:String(v.budget||'')};
  draw()};
