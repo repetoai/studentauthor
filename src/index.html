@@ -229,7 +229,7 @@ header{padding-block:8px}.hero{padding-block:32px}.hero .btn{width:100%}h1{font-
 {
 /* 단가를 바꾸려면 price(학생 1인 금액, 원)만 고치면 됩니다. */
 const ITEMS=[
- {id:'ebook',name:'전자책 + 홈페이지',tag:'기본 포함',price:250000,desc:'화면으로 읽는 전자책과, 작품을 모아 보여 주는 홈페이지',ex:['#s-home','경수중학교(경기) 예시 보기']},
+ {id:'ebook',name:'전자책 + 홈페이지',tag:'기본 포함',price:250000,desc:'화면으로 읽는 전자책과, 작품을 모아 보여 주는 홈페이지',ex:['https://toomuchauthor.vercel.app/','경수중학교(경기) 예시 보기']},
  {id:'paper',name:'종이책',opt:1,tag:'선택 옵션',price:120000,desc:'손에 들고 넘겨 읽는 우리 학교 학생들의&nbsp;책<br>1인 3권(학생 2권 + 학교 1권), 권당&nbsp;40,000원',calc:n=>`${n*3}권(학생 ${n*2}권, 학교 ${n}권) ×\u00a040,000원`},
  {id:'author',name:'학생 작가 등록',opt:1,tag:'선택 옵션',price:50000,desc:'ISBN을 발급받아 교보문고에 비매품으로 등록<br>(우수작만 선별하여 등록 가능합니다.)',ex:['#s-author','학생 작가 예시 보기']}];
 const SETS=[['1안','전자책 + 홈페이지',['ebook']],['2안','전자책 + 홈페이지 + 학생 작가',['ebook','author']],['3안','전자책 + 홈페이지 + 종이책',['ebook','paper']],['4안','전자책 + 홈페이지 + 학생 작가 + 종이책까지 모두',['ebook','paper','author']]];
@@ -246,7 +246,7 @@ let st={n:10,sel:['ebook'],budget:''};
 const has=i=>st.sel.includes(i),unit=s=>ITEMS.reduce((a,i)=>a+(s.includes(i.id)?i.price:0),0);
 
 $('chips').innerHTML=[10,15,20,25,30,50].map(v=>`<button type="button" data-n="${v}">${v}명</button>`).join('');
-$('items').innerHTML=ITEMS.map(i=>{const b=`<b>${i.name} <em class="${i.opt?'':'base'}">${i.tag}</em></b><span class="p">학생 1인 ${won(i.price)}</span><span class="d">${i.desc}</span>${i.ex?`<a href="${i.ex[0]}">${i.ex[1]}</a>`:''}`;return i.opt?`<label class="it"><input type="checkbox" id="c-${i.id}" value="${i.id}">${b}</label>`:`<div class="it fix"><svg viewBox="0 0 26 26" width="26" height="26" aria-hidden="true"><circle cx="13" cy="13" r="13"/><path d="M7 13.5l4 4 8-9" fill="none" stroke="#fff" stroke-width="2.6"/></svg>${b}</div>`}).join('');
+$('items').innerHTML=ITEMS.map(i=>{const b=`<b>${i.name} <em class="${i.opt?'':'base'}">${i.tag}</em></b><span class="p">학생 1인 ${won(i.price)}</span><span class="d">${i.desc}</span>${i.ex?`<a href="${i.ex[0]}"${i.ex[0][0]==='#'?'':' target="_blank" rel="noopener"'}>${i.ex[1]}</a>`:''}`;return i.opt?`<label class="it"><input type="checkbox" id="c-${i.id}" value="${i.id}">${b}</label>`:`<div class="it fix"><svg viewBox="0 0 26 26" width="26" height="26" aria-hidden="true"><circle cx="13" cy="13" r="13"/><path d="M7 13.5l4 4 8-9" fill="none" stroke="#fff" stroke-width="2.6"/></svg>${b}</div>`}).join('');
 $('cmp').innerHTML=SETS.map((s,k)=>`<button type="button" data-k="${k}"><b><em><i>${s[0]}</i>${s[1]}</em></b><span class="w"><u></u></span><span></span></button>`).join('');
 const step=(w,c)=>x=>`<li class="${c}"><span class="who">${w}</span><b>${x[0]}</b><p>${x[1]}</p></li>`;
 $('proc').innerHTML=PROC.map(p=>`<div class="pi"><h3>${p[0]}</h3><p>${p[1]}</p><ol>${p[2].map(step('학교','')).join('')}${p[3].map(step('레페토','r')).join('')}</ol></div>`).join('');
